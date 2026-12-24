@@ -1123,3 +1123,569 @@ main {
     overflow: hidden;
   }
 }
+
+/* HERO TEXT - RIGHT SIDE */
+
+.hero-title {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  color: #ffffff;
+}
+
+.hero-title span {
+  display: block;
+}
+
+/* Create */
+
+.hero-title span:first-child {
+  font-size: clamp(48px, 5vw, 50px);
+}
+
+/* Run Forever */
+
+.hero-title span:last-child {
+  font-size: clamp(30px, 3.2vw, 72px);
+  margin-top: 10px;
+}
+
+/* Desktop and wide monitors */
+
+@media (min-width: 1280px) {
+  .hero-content {
+    grid-area: 1 / 3;
+    align-self: center;
+    justify-self: center;
+    text-align: left;
+    padding: 0 12px;
+    box-sizing: border-box;
+    max-width: 100%;
+  }
+}
+
+/* Laptop and tablet */
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero-content {
+    text-align: center;
+    margin-top: 20px;
+  }
+
+  .hero-title span:first-child {
+    font-size: 54px;
+  }
+
+  .hero-title span:last-child {
+    font-size: 42px;
+  }
+}
+
+/* Mobile devices */
+
+@media (max-width: 767px) {
+  .hero-content {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .hero-title span:first-child {
+    font-size: clamp(42px, 12vw, 60px);
+  }
+
+  .hero-title span:last-child {
+    font-size: clamp(28px, 8vw, 40px);
+    margin-top: 6px;
+  }
+}
+
+/* =====================================
+   PROFESSIONAL HERO TYPOGRAPHY
+===================================== */
+
+.hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  text-align: center;
+  container-type: inline-size;
+}
+
+/* MAIN HEADLINE */
+
+.portfolio-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* CREATE EVERYTHING */
+
+.headline-create {
+  display: block;
+
+  font-size: 13.5cqw;
+  font-weight: 800;
+
+  color: #ffffff;
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.12),
+    0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+/* RUN FOREVER */
+
+.headline-forever {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 11.5cqw;
+  font-weight: 700;
+  white-space: nowrap;
+
+  color: #e5e7eb;
+
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 50%, #b8c2ce 100%);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ANIMATED DESCRIPTION */
+
+.portfolio-description {
+  width: 95%;
+  max-width: 480px;
+
+  margin: 26px auto 0;
+  padding: 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: clamp(16px, 4.2cqw, 23px);
+  font-weight: 400;
+
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+  text-align: center;
+  text-wrap: balance;
+
+  color: #e2e8f0;
+
+  animation: descriptionGlow 4s ease-in-out infinite;
+}
+
+/* SMOOTH WHITE GLOW */
+
+@keyframes descriptionGlow {
+  0%,
+  100% {
+    color: #d1d5db;
+
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.05);
+  }
+
+  50% {
+    color: #ffffff;
+
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.35),
+      0 0 22px rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* DESKTOP AND LARGE MONITORS */
+
+@media (min-width: 1280px) {
+  .hero .hero-content {
+    grid-area: 1 / 3;
+
+    align-self: center;
+    justify-self: center;
+
+    padding-inline: clamp(12px, 1.5vw, 40px);
+    margin: 0;
+  }
+}
+
+/* LAPTOP AND TABLET */
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero .hero-content {
+    grid-area: 2 / 1 / 3 / -1;
+
+    max-width: 600px;
+    margin-top: 25px;
+    padding-inline: 20px;
+  }
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 767px) {
+  .hero .hero-content {
+    grid-area: 3 / 1 / 4 / -1;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin-top: 12px;
+    padding-inline: 8px;
+  }
+
+  .headline-forever {
+    margin-top: 5px;
+  }
+
+  .portfolio-description {
+    font-size: 16px;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-description {
+    animation: none;
+    color: #ffffff;
+  }
+}
+/* =====================================
+   PROFESSIONAL HERO TYPOGRAPHY
+===================================== */
+
+.hero .hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 650px;
+  min-width: 0;
+
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  text-align: center;
+  container-type: inline-size;
+}
+
+/* MAIN HEADLINE */
+
+.portfolio-heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  width: 100%;
+  margin: 0;
+  padding: 0;
+
+  font-family: "Barlow Condensed", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+/* CREATE EVERYTHING */
+
+.headline-create {
+  display: block;
+
+  font-size: 13.5cqw;
+  font-weight: 800;
+
+  color: #ffffff;
+  white-space: nowrap;
+
+  text-shadow:
+    0 0 12px rgba(255, 255, 255, 0.12),
+    0 0 30px rgba(255, 255, 255, 0.08);
+}
+
+/* RUN FOREVER */
+
+.headline-forever {
+  display: block;
+
+  margin-top: 8px;
+
+  font-size: 11.5cqw;
+  font-weight: 700;
+  white-space: nowrap;
+
+  color: #e5e7eb;
+
+  background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 50%, #b8c2ce 100%);
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ANIMATED DESCRIPTION */
+
+.portfolio-description {
+  width: 95%;
+  max-width: 480px;
+
+  margin: 26px auto 0;
+  padding: 0;
+
+  font-family: "Inter", Arial, sans-serif;
+  font-size: clamp(16px, 4.2cqw, 23px);
+  font-weight: 400;
+
+  line-height: 1.7;
+  letter-spacing: 0.2px;
+  text-align: center;
+  text-wrap: balance;
+
+  color: #e2e8f0;
+
+  animation: descriptionGlow 4s ease-in-out infinite;
+}
+
+/* SMOOTH WHITE GLOW */
+
+@keyframes descriptionGlow {
+  0%,
+  100% {
+    color: #d1d5db;
+
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.05);
+  }
+
+  50% {
+    color: #ffffff;
+
+    text-shadow:
+      0 0 10px rgba(255, 255, 255, 0.35),
+      0 0 22px rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* DESKTOP AND LARGE MONITORS */
+
+@media (min-width: 1280px) {
+  .hero .hero-content {
+    grid-area: 1 / 3;
+
+    align-self: center;
+    justify-self: center;
+
+    padding-inline: clamp(12px, 1.5vw, 40px);
+    margin: 0;
+  }
+}
+
+/* LAPTOP AND TABLET */
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero .hero-content {
+    grid-area: 2 / 1 / 3 / -1;
+
+    max-width: 600px;
+    margin-top: 25px;
+    padding-inline: 20px;
+  }
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 767px) {
+  .hero .hero-content {
+    grid-area: 3 / 1 / 4 / -1;
+
+    width: 100%;
+    max-width: 480px;
+
+    margin-top: 12px;
+    padding-inline: 8px;
+  }
+
+  .headline-forever {
+    margin-top: 5px;
+  }
+
+  .portfolio-description {
+    font-size: 16px;
+    margin-top: 18px;
+    line-height: 1.6;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-description {
+    animation: none;
+    color: #ffffff;
+  }
+}
+
+/* TECHNOLOGY LABEL */
+
+.technology-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 24px;
+
+  font-family: "Inter", sans-serif;
+  font-size: clamp(12px, 3.8cqw, 19px);
+  font-weight: 700;
+  letter-spacing: 0.35em;
+
+  color: #83edf5;
+  text-shadow: 0 0 12px rgba(131, 237, 245, 0.3);
+}
+
+.technology-label::before,
+.technology-label::after {
+  content: "";
+  width: 15%;
+  height: 2px;
+  background: #83edf5;
+  box-shadow: 0 0 8px rgba(131, 237, 245, 0.4);
+}
+
+/* VERSATILE EXPERIENCE */
+
+.versatile-experience {
+  margin: 14px 0 0;
+  padding: 0;
+
+  font-family: "Inter", sans-serif;
+  font-size: clamp(18px, 5.5cqw, 30px);
+  font-weight: 600;
+  text-align: center;
+
+  color: #83edf5;
+
+  animation: versatileGlow 3s ease-in-out infinite;
+}
+
+@keyframes versatileGlow {
+  0%,
+  100% {
+    text-shadow: 0 0 5px rgba(131, 237, 245, 0.2);
+  }
+
+  50% {
+    text-shadow: 0 0 15px rgba(131, 237, 245, 0.6);
+  }
+}
+
+/* VIEW MY WORK BUTTON */
+
+.view-work-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-top: 30px;
+  padding: 16px 36px;
+
+  background: #ffffff;
+  color: #111111;
+  border-radius: 50px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+
+  box-shadow: 0 0 18px rgba(131, 237, 245, 0.4);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.view-work-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 28px rgba(131, 237, 245, 0.7);
+}
+
+/* MOBILE ADJUSTMENTS */
+
+@media (max-width: 767px) {
+  .technology-label {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .versatile-experience {
+    margin-top: 12px;
+  }
+
+  .view-work-btn {
+    font-size: 16px;
+    padding: 14px 28px;
+    margin-top: 22px;
+  }
+}
+/* SEAMLESS GRADIENT BACKGROUND */
+
+html {
+  min-height: 100%;
+  background-color: #101010;
+  overscroll-behavior: auto;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  background-color: #101010;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      #101010 0%,
+      transparent 12%,
+      transparent 88%,
+      #101010 100%
+    ),
+    radial-gradient(
+      ellipse at 75% 35%,
+      #343434 0%,
+      #242424 40%,
+      #171717 75%,
+      #101010 100%
+    );
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+
+  overscroll-behavior: auto;
+}
