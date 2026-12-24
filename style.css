@@ -4360,3 +4360,49 @@ body.video-active main .tools-group {
     transition: none !important;
   }
 }
+/* =========================================
+   PROFILE PICTURE — RESPONSIVE FIT
+========================================= */
+
+.hero .hero-image {
+  position: relative;
+
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+
+  aspect-ratio: 1 / 1;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  background-color: #000;
+
+  padding: 0;
+}
+
+.hero .hero-image img {
+  position: static !important;
+
+  display: block;
+
+  width: 100% !important;
+  height: 100% !important;
+
+  max-width: 100% !important;
+  max-height: 100% !important;
+
+  object-fit: contain !important;
+
+  object-position: center center !important;
+
+  transform: scale(0.96) translateX(2%) !important;
+
+  transform-origin: center center;
+
+  margin: 0 !important;
+
+  padding: 0 !important;
+}
