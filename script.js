@@ -27,16 +27,12 @@
 
   const BUTTON_DELAY = 7000;
   const FADE_DURATION = 1200;
-
   /* =========================================
      LIGHT AND DARK THEME
+     DEFAULT: DARK MODE
   ========================================= */
 
   let lightMode = false;
-
-  try {
-    lightMode = localStorage.getItem("portfolio-theme") === "light";
-  } catch {}
 
   function applyTheme(isLight) {
     root.classList.toggle("light-mode", isLight);
@@ -52,17 +48,17 @@
     themeButton.setAttribute("aria-label", themeButton.title);
   }
 
-  applyTheme(lightMode);
+  /* ALWAYS START IN DARK MODE */
+
+  applyTheme(false);
+
+  /* INDEPENDENT THEME SWITCHING */
 
   if (themeButton) {
     themeButton.addEventListener("click", () => {
       lightMode = !lightMode;
 
       applyTheme(lightMode);
-
-      try {
-        localStorage.setItem("portfolio-theme", lightMode ? "light" : "dark");
-      } catch {}
     });
   }
 
