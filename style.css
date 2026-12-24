@@ -4406,3 +4406,97 @@ body.video-active main .tools-group {
 
   padding: 0 !important;
 }
+/* =========================================
+   TRANSPARENT VIDEO BACKGROUND PANELS
+   DARK AND LIGHT THEMES
+========================================= */
+
+/* REMOVE NAVBAR AND TOOLS BACKGROUNDS */
+
+body.video-active header,
+body.video-active main .tools-section,
+html.light-mode body.video-active header,
+html.light-mode body.video-active main .tools-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  box-shadow: none !important;
+  border-color: transparent !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
+/* KEEP NAVIGATION VISIBLE */
+
+body.video-active header .brand,
+body.video-active header nav,
+body.video-active header .header-actions {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* DARK THEME TEXT READABILITY */
+
+body.video-active header nav a,
+body.video-active header .brand h1,
+body.video-active main .tools-section::before {
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.85),
+    0 0 12px rgba(0, 0, 0, 0.45);
+}
+
+/* LIGHT THEME TEXT READABILITY */
+
+html.light-mode body.video-active header nav a,
+html.light-mode body.video-active header .brand h1,
+html.light-mode body.video-active main .tools-section::before {
+  text-shadow:
+    0 2px 6px rgba(255, 255, 255, 0.85),
+    0 0 12px rgba(255, 255, 255, 0.45);
+}
+
+/* KEEP TOOLS VISIBLE */
+
+body.hero-fading main .tools-section,
+body.video-active main .tools-section {
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  transition: none !important;
+}
+
+/* REMOVE INNER CAROUSEL BACKGROUNDS */
+
+body.video-active main .tools-slider,
+body.video-active main .tools-track,
+body.video-active main .tools-group {
+  background: transparent !important;
+
+  box-shadow: none !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+/* KEEP CAROUSEL MOVING */
+
+body.video-active main .tools-track {
+  animation-play-state: running !important;
+}
+
+/* KEEP ORIGINAL TOOL ICON COLORS */
+
+body.video-active main .tools-group img {
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  background-color: transparent !important;
+
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+}
