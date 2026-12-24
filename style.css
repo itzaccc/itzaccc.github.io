@@ -3042,3 +3042,135 @@ html.light-mode .hero .cube-face img {
   filter: none !important;
   opacity: 1 !important;
 }
+
+/* =========================================
+   LIGHT MODE — ANIMATED BLACK NEON CUBE
+========================================= */
+
+/* SURROUNDING DARK ENERGY */
+
+html.light-mode .hero .cube-container::before {
+  content: "";
+  display: block !important;
+
+  position: absolute;
+
+  width: 420px;
+  max-width: 100%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(10, 10, 10, 0.65) 25%,
+    rgba(25, 25, 25, 0.4) 45%,
+    rgba(40, 40, 40, 0.2) 60%,
+    transparent 80%
+  ) !important;
+
+  filter: blur(30px) !important;
+
+  animation: darkAuraPulse 2.8s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+/* GLOWING BLACK CUBE FACES */
+
+html.light-mode .hero .cube-face {
+  border: 4px solid #050505 !important;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.45),
+    rgba(100, 100, 100, 0.15),
+    rgba(0, 0, 0, 0.4)
+  ) !important;
+
+  box-shadow:
+    0 0 5px #000000,
+    0 0 12px rgba(0, 0, 0, 1),
+    0 0 25px rgba(0, 0, 0, 0.95),
+    0 0 45px rgba(0, 0, 0, 0.8),
+    0 0 70px rgba(0, 0, 0, 0.55),
+    0 0 100px rgba(0, 0, 0, 0.3),
+    inset 0 0 15px rgba(0, 0, 0, 0.85),
+    inset 0 0 35px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ANIMATED GLOWING EDGES */
+
+html.light-mode .hero .cube-face::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border: 2px solid rgba(0, 0, 0, 0.95);
+
+  animation: blackNeonPulse 2.8s ease-in-out infinite;
+
+  pointer-events: none;
+}
+
+/* BREATHING DARK AURA */
+
+@keyframes darkAuraPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 0.85;
+  }
+
+  50% {
+    opacity: 1;
+    scale: 1.15;
+  }
+}
+
+/* PULSATING BLACK NEON */
+
+@keyframes blackNeonPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 8px #000,
+      0 0 20px #000,
+      0 0 35px rgba(0, 0, 0, 0.65),
+      inset 0 0 12px #000;
+  }
+
+  50% {
+    box-shadow:
+      0 0 15px #000,
+      0 0 35px #000,
+      0 0 65px rgba(0, 0, 0, 0.95),
+      0 0 95px rgba(0, 0, 0, 0.75),
+      0 0 130px rgba(0, 0, 0, 0.45),
+      inset 0 0 25px #000;
+  }
+}
+
+/* PRESERVE ORIGINAL ICON COLORS */
+
+html.light-mode .hero .cube-face img {
+  position: relative;
+  z-index: 2;
+
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* MOBILE GLOW ADJUSTMENT */
+
+@media (max-width: 767px) {
+  html.light-mode .hero .cube-container::before {
+    width: 280px;
+  }
+
+  html.light-mode .hero .cube-face {
+    border-width: 3px !important;
+  }
+}
