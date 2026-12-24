@@ -9,7 +9,6 @@
   ========================================= */
 
   const root = document.documentElement;
-
   const body = document.body;
 
   const themeButton = document.getElementById("theme-toggle");
@@ -27,29 +26,11 @@
   ========================================= */
 
   const BUTTON_DELAY = 7000;
-
   const FADE_DURATION = 1200;
 
-  const VIDEO_PATH = video?.getAttribute("src");
   /* =========================================
-     LIGHT AND DARK MODE
+     LIGHT AND DARK THEME
   ========================================= */
-
-  function applyTheme(isLight) {
-    root.classList.toggle("light-mode", isLight);
-
-    if (themeButton) {
-      themeButton.setAttribute("aria-pressed", String(isLight));
-
-      themeButton.title = isLight
-        ? "Switch to dark mode"
-        : "Switch to light mode";
-
-      themeButton.setAttribute("aria-label", themeButton.title);
-    }
-  }
-
-  /* REMEMBER PREVIOUS THEME */
 
   let lightMode = false;
 
@@ -57,9 +38,21 @@
     lightMode = localStorage.getItem("portfolio-theme") === "light";
   } catch {}
 
-  applyTheme(lightMode);
+  function applyTheme(isLight) {
+    root.classList.toggle("light-mode", isLight);
 
-  /* THEME BUTTON */
+    if (!themeButton) return;
+
+    themeButton.setAttribute("aria-pressed", String(isLight));
+
+    themeButton.title = isLight
+      ? "Switch to dark mode"
+      : "Switch to light mode";
+
+    themeButton.setAttribute("aria-label", themeButton.title);
+  }
+
+  applyTheme(lightMode);
 
   if (themeButton) {
     themeButton.addEventListener("click", () => {
@@ -74,12 +67,11 @@
   }
 
   /* =========================================
-     VERIFY VIDEO ELEMENTS
+     VERIFY ELEMENTS
   ========================================= */
 
   if (!video || !playButton || !hero) {
-    console.error("Check your video, play button or hero HTML.");
-
+    console.error("Missing portfolio video elements.");
     return;
   }
 
@@ -88,19 +80,15 @@
   ========================================= */
 
   video.muted = true;
-
   video.defaultMuted = true;
-
   video.loop = false;
   video.autoplay = false;
   video.controls = false;
-
   video.playsInline = true;
-
-  video.preload = "auto";
+  video.preload = "metadata";
 
   /* =========================================
-     BUTTON POSITION
+     PLAY BUTTON POSITION
   ========================================= */
 
   function positionPlayButton() {
@@ -108,26 +96,21 @@
 
     const rect = navigation.getBoundingClientRect();
 
-    const topPosition = window.scrollY + rect.bottom + 10;
-
-    playButton.style.top = topPosition + "px";
+    playButton.style.top = window.scrollY + rect.bottom + 10 + "px";
   }
 
   window.addEventListener("resize", positionPlayButton);
 
-  window.addEventListener("scroll", positionPlayButton, { passive: true });
-
   /* =========================================
-     TIMER VARIABLES
+     VIDEO STATE
   ========================================= */
 
   let buttonTimer;
+  let restoreTimer;
 
-  let fadeTimer;
-
+  let state = "idle";
+  let savedScroll = 0;
   let session = 0;
-
-  let videoPlaying = false;
 
   /* =========================================
      SHOW BUTTON AFTER 7 SECONDS
@@ -137,13 +120,12 @@
     clearTimeout(buttonTimer);
 
     playButton.hidden = true;
-
     playButton.disabled = false;
 
     playButton.textContent = "▶ Play video";
 
     buttonTimer = setTimeout(() => {
-      if (videoPlaying) return;
+      if (state !== "idle") return;
 
       positionPlayButton();
 
@@ -152,29 +134,42 @@
   }
 
   /* =========================================
-     RESTORE PORTFOLIO
+     RESTORE ORIGINAL PORTFOLIO
   ========================================= */
 
   function restorePortfolio() {
+    if (state === "restoring" || state === "idle") {
+      return;
+    }
+
+    state = "restoring";
     session++;
 
     clearTimeout(buttonTimer);
-
-    clearTimeout(fadeTimer);
-
-    videoPlaying = false;
+    clearTimeout(restoreTimer);
 
     video.pause();
 
-    if (video.readyState >= 1) {
-      video.currentTime = 0;
-    }
+    /* FADE VIDEO OUT AND PORTFOLIO IN */
 
-    body.classList.remove("hero-fading", "video-active");
+    body.classList.remove("video-active", "hero-fading");
 
     hero.inert = false;
 
-    showPlayButton();
+    window.scrollTo({
+      top: savedScroll,
+      behavior: "instant",
+    });
+
+    restoreTimer = setTimeout(() => {
+      if (video.readyState >= 1) {
+        video.currentTime = 0;
+      }
+
+      state = "idle";
+
+      showPlayButton();
+    }, FADE_DURATION);
   }
 
   /* =========================================
@@ -184,18 +179,25 @@
   function videoError(error) {
     session++;
 
-    clearTimeout(fadeTimer);
-
-    videoPlaying = false;
+    clearTimeout(buttonTimer);
+    clearTimeout(restoreTimer);
 
     video.pause();
+
+    state = "idle";
 
     body.classList.remove("hero-fading", "video-active");
 
     hero.inert = false;
 
-    playButton.hidden = false;
+    window.scrollTo({
+      top: savedScroll,
+      behavior: "instant",
+    });
 
+    positionPlayButton();
+
+    playButton.hidden = false;
     playButton.disabled = false;
 
     playButton.textContent = "Video unavailable · Retry";
@@ -209,65 +211,58 @@
   }
 
   /* =========================================
-     PLAY BACKGROUND VIDEO
+     PLAY VIDEO ONLY WHEN CLICKED
   ========================================= */
 
   async function playBackgroundVideo() {
-    if (videoPlaying) return;
+    if (state !== "idle") return;
+
+    state = "loading";
 
     const currentSession = ++session;
+
+    savedScroll = window.scrollY;
 
     clearTimeout(buttonTimer);
 
     playButton.disabled = true;
-
     playButton.textContent = "Loading…";
 
     try {
-      /* PREPARE THE VIDEO */
-
       video.muted = true;
-
+      video.loop = false;
       video.playsInline = true;
 
       if (video.error) {
-        video.src = VIDEO_PATH;
+        video.load();
       }
 
-      /* START PLAYBACK ON USER CLICK */
+      if (video.readyState >= 1) {
+        video.currentTime = 0;
+      }
+
+      /* START VIDEO FROM USER CLICK */
 
       await video.play();
 
       if (currentSession !== session) return;
 
-      videoPlaying = true;
+      state = "playing";
 
       playButton.textContent = "▶ Play video";
 
-      /* FADE EVERYTHING TOGETHER */
+      /* FADE PORTFOLIO AND BUTTON TOGETHER */
 
       hero.inert = true;
 
-      body.classList.add("hero-fading");
+      body.classList.add("hero-fading", "video-active");
 
-      /* SHOW FULL BACKGROUND VIDEO */
+      /* HIDE BUTTON AFTER FADE */
 
-      fadeTimer = setTimeout(() => {
-        if (currentSession !== session) return;
-
-        if (video.paused || video.error) {
-          videoError(video.error);
-
-          return;
+      setTimeout(() => {
+        if (currentSession === session && state === "playing") {
+          playButton.hidden = true;
         }
-
-        /* RESTART FROM THE BEGINNING */
-
-        video.currentTime = 0;
-
-        playButton.hidden = true;
-
-        body.classList.add("video-active");
       }, FADE_DURATION);
     } catch (error) {
       if (currentSession !== session) return;
@@ -277,7 +272,7 @@
   }
 
   /* =========================================
-     PLAY BUTTON ACTION
+     PLAY BUTTON
   ========================================= */
 
   playButton.addEventListener("click", playBackgroundVideo);
@@ -287,15 +282,17 @@
   ========================================= */
 
   video.addEventListener("ended", () => {
-    restorePortfolio();
+    if (state === "playing") {
+      restorePortfolio();
+    }
   });
 
   /* =========================================
-     VIDEO PLAYBACK ERROR
+     VIDEO ERROR HANDLING
   ========================================= */
 
   video.addEventListener("error", () => {
-    if (videoPlaying || playButton.disabled) {
+    if (state === "playing" || state === "loading") {
       videoError(video.error);
     }
   });
