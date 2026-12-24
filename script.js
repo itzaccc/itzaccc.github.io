@@ -22,8 +22,6 @@
 
   const navigation = document.querySelector("header nav");
 
-  const homeButton = document.querySelector('a[href="#home"]');
-
   /* =========================================
      SETTINGS
   ========================================= */
@@ -93,7 +91,9 @@
 
   video.defaultMuted = true;
 
-  video.loop = true;
+  video.loop = false;
+  video.autoplay = false;
+  video.controls = false;
 
   video.playsInline = true;
 
@@ -108,7 +108,7 @@
 
     const rect = navigation.getBoundingClientRect();
 
-    const topPosition = Math.max(12, rect.bottom + 12);
+    const topPosition = window.scrollY + rect.bottom + 10;
 
     playButton.style.top = topPosition + "px";
   }
@@ -283,21 +283,11 @@
   playButton.addEventListener("click", playBackgroundVideo);
 
   /* =========================================
-     HOME BUTTON
+     AUTOMATIC VIDEO COMPLETION
   ========================================= */
 
-  if (homeButton) {
-    homeButton.addEventListener("click", restorePortfolio);
-  }
-
-  /* =========================================
-     ESCAPE KEY
-  ========================================= */
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") {
-      restorePortfolio();
-    }
+  video.addEventListener("ended", () => {
+    restorePortfolio();
   });
 
   /* =========================================
