@@ -513,9 +513,11 @@ nav a:hover {
   }
 }
 
-@media (max-width: 1100px) {
-  .cube-container::before {
-    width: 220px;
+@media (prefers-reduced-motion: reduce) {
+  .cube,
+  .cube-face::after,
+  .tools-track {
+    animation: none;
   }
 }
 
@@ -1093,5 +1095,31 @@ main {
     max-width: none;
     max-height: none;
     flex-basis: auto;
+  }
+}
+
+/* KEEP ANIMATIONS RUNNING ON ALL DEVICES */
+
+@media (prefers-reduced-motion: reduce) {
+  .cube {
+    animation: glowingCubeRotation 8s linear infinite !important;
+    animation-play-state: running !important;
+  }
+
+  .cube-face::after {
+    animation: crystalShine 2.5s linear infinite !important;
+  }
+
+  .tools-track {
+    animation: scrollTools 40s linear infinite !important;
+    animation-play-state: running !important;
+  }
+
+  .tools-group[aria-hidden="true"] {
+    display: flex !important;
+  }
+
+  .tools-slider {
+    overflow: hidden;
   }
 }
