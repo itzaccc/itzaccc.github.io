@@ -2982,3 +2982,63 @@ body.video-active main .tools-section {
     opacity 1.2s ease-in-out,
     visibility 0s 1.2s;
 }
+/* =========================================
+   LIGHT THEME — DARK GLOWING 3D CUBE
+========================================= */
+
+/* Dark surrounding glow */
+
+html.light-mode .hero .cube-container::before {
+  content: "";
+  display: block !important;
+
+  position: absolute;
+
+  width: 360px;
+  max-width: 100%;
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.55) 0%,
+    rgba(10, 10, 10, 0.35) 30%,
+    rgba(20, 20, 20, 0.18) 50%,
+    rgba(0, 0, 0, 0.06) 65%,
+    transparent 80%
+  ) !important;
+
+  filter: blur(24px) !important;
+
+  pointer-events: none;
+}
+
+/* Metallic black cube edges */
+
+html.light-mode .hero .cube-face {
+  border: 3px solid #080808 !important;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.32),
+    rgba(65, 65, 65, 0.12),
+    rgba(15, 15, 15, 0.28)
+  ) !important;
+
+  box-shadow:
+    0 0 4px #000000,
+    0 0 10px rgba(0, 0, 0, 0.95),
+    0 0 20px rgba(0, 0, 0, 0.8),
+    0 0 35px rgba(0, 0, 0, 0.55),
+    0 0 55px rgba(0, 0, 0, 0.35),
+    inset 0 0 12px rgba(0, 0, 0, 0.65),
+    inset 0 0 25px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Preserve original cube icon colors */
+
+html.light-mode .hero .cube-face img {
+  filter: none !important;
+  opacity: 1 !important;
+}
