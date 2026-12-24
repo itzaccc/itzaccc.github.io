@@ -1689,3 +1689,913 @@ body {
 
   overscroll-behavior: auto;
 }
+
+/* =========================================
+   PORTFOLIO THEME AND CINEMATIC BACKGROUND
+========================================= */
+
+body {
+  isolation: isolate;
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+
+/* =========================================
+   CONTACT AND THEME BUTTON
+========================================= */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+#theme-toggle {
+  width: 46px;
+  height: 46px;
+
+  display: grid;
+  place-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  border: 1px solid rgba(127, 237, 243, 0.65);
+
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+
+  cursor: pointer;
+
+  box-shadow: 0 0 12px rgba(127, 237, 243, 0.08);
+
+  transition:
+    background 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s ease;
+}
+
+#theme-toggle:hover {
+  transform: rotate(25deg);
+
+  box-shadow:
+    0 0 12px rgba(127, 237, 243, 0.35),
+    0 0 25px rgba(127, 237, 243, 0.15);
+}
+
+#theme-toggle:focus-visible {
+  outline: 3px solid #55cbd4;
+  outline-offset: 4px;
+}
+
+#theme-toggle .moon-icon {
+  display: none;
+}
+
+html.light-mode #theme-toggle .sun-icon {
+  display: none;
+}
+
+html.light-mode #theme-toggle .moon-icon {
+  display: block;
+}
+
+/* =========================================
+   LIGHT MODE GRADIENT BACKGROUND
+========================================= */
+
+html.light-mode {
+  background-color: #e8eef3;
+  color-scheme: light;
+}
+
+html.light-mode body {
+  color: #111111;
+
+  background-color: #e8eef3;
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      #e8eef3 0%,
+      transparent 12%,
+      transparent 88%,
+      #e8eef3 100%
+    ),
+    radial-gradient(
+      ellipse at 75% 35%,
+      #ffffff 0%,
+      #f4f9fc 35%,
+      #e3edf5 70%,
+      #d5e2ed 100%
+    );
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* =========================================
+   LIGHT MODE NAVIGATION
+========================================= */
+
+html.light-mode .brand h1,
+html.light-mode header nav a,
+html.light-mode header nav a:visited {
+  color: #111111 !important;
+
+  -webkit-text-fill-color: #111111 !important;
+
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html.light-mode header nav a:hover {
+  color: #006b75 !important;
+  -webkit-text-fill-color: #006b75 !important;
+}
+
+html.light-mode .nav-icon {
+  filter: brightness(0) !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   LIGHT MODE BUTTONS
+========================================= */
+
+html.light-mode .contact-btn,
+html.light-mode .view-work-btn,
+html.light-mode #theme-toggle {
+  background: linear-gradient(135deg, #343434, #101010) !important;
+
+  color: #ffffff !important;
+
+  -webkit-text-fill-color: #ffffff !important;
+
+  border-color: #171717;
+
+  opacity: 1 !important;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.15),
+    0 0 22px rgba(0, 0, 0, 0.08);
+}
+
+html.light-mode .contact-btn:hover,
+html.light-mode .view-work-btn:hover,
+html.light-mode #theme-toggle:hover {
+  background: #000000 !important;
+
+  box-shadow:
+    0 0 15px rgba(0, 0, 0, 0.25),
+    0 0 30px rgba(0, 0, 0, 0.12);
+}
+
+/* =========================================
+   LIGHT MODE PICTURE BORDER
+========================================= */
+
+html.light-mode .hero-image {
+  border-color: #141414 !important;
+
+  box-shadow:
+    0 0 15px rgba(0, 0, 0, 0.12),
+    0 0 35px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================================
+   LIGHT MODE BLACK GRADIENT CUBE
+========================================= */
+
+html.light-mode .cube-face {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 15, 15, 0.22),
+    rgba(55, 55, 55, 0.08),
+    rgba(0, 0, 0, 0.18)
+  ) !important;
+
+  border-color: rgba(15, 15, 15, 0.95) !important;
+
+  box-shadow:
+    0 0 5px rgba(0, 0, 0, 0.85),
+    0 0 12px rgba(0, 0, 0, 0.55),
+    0 0 25px rgba(0, 0, 0, 0.3),
+    0 0 45px rgba(0, 0, 0, 0.15),
+    inset 0 0 12px rgba(0, 0, 0, 0.25),
+    inset 0 0 30px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* Remove existing white decorative glow */
+
+html.light-mode .cube-face::before,
+html.light-mode .cube-face::after,
+html.light-mode .cube-container::before,
+html.light-mode .cube-container::after,
+html.light-mode .cube-scene::before,
+html.light-mode .cube-scene::after,
+html.light-mode .cube::before,
+html.light-mode .cube::after {
+  box-shadow: none !important;
+  background: transparent !important;
+  filter: none !important;
+}
+
+/* Preserve original 3D structure */
+
+html.light-mode .cube-container,
+html.light-mode .cube-scene,
+html.light-mode .cube {
+  filter: none !important;
+}
+
+/* Preserve software icon colors */
+
+html.light-mode .cube-face img {
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* =========================================
+   LIGHT MODE HERO TEXT
+========================================= */
+
+html.light-mode .hero-content,
+html.light-mode .portfolio-heading,
+html.light-mode .headline-create,
+html.light-mode .headline-forever,
+html.light-mode .portfolio-description {
+  color: #111111 !important;
+
+  -webkit-text-fill-color: #111111 !important;
+
+  text-shadow: none !important;
+}
+
+html.light-mode .headline-create {
+  background: none !important;
+}
+
+html.light-mode .headline-forever {
+  background: linear-gradient(180deg, #111111, #484848) !important;
+
+  background-clip: text !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html.light-mode .portfolio-description {
+  color: #252525 !important;
+  -webkit-text-fill-color: #252525 !important;
+  opacity: 1 !important;
+}
+
+html.light-mode .technology-label,
+html.light-mode .versatile-experience {
+  color: #075963 !important;
+  -webkit-text-fill-color: #075963 !important;
+
+  text-shadow: none !important;
+  opacity: 1 !important;
+}
+
+html.light-mode .technology-label::before,
+html.light-mode .technology-label::after {
+  background: #075963 !important;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   LIGHT MODE TOOLS
+========================================= */
+
+html.light-mode .tools-section::before {
+  color: #111111 !important;
+  -webkit-text-fill-color: #111111 !important;
+  text-shadow: none !important;
+}
+
+/* Make white Wix logo visible */
+
+html.light-mode .tools-group img[src$="wix.png"] {
+  filter: brightness(0) !important;
+}
+
+/* =========================================
+   VIDEO BACKGROUND
+========================================= */
+
+#portfolio-background {
+  position: fixed;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+
+  z-index: -1;
+
+  opacity: 0;
+
+  transition: opacity 2s ease-in-out;
+}
+
+/* Display video after hero disappears */
+
+body.video-active #portfolio-background {
+  opacity: 1;
+}
+
+/* =========================================
+   HERO FADE TRANSITION
+========================================= */
+
+.hero {
+  transition: opacity 2s ease-in-out;
+}
+
+body.hero-fading .hero {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+body.video-active .hero {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* =========================================
+   KEEP MENU AND TOOLS READABLE ON VIDEO
+========================================= */
+
+body.video-active header,
+body.video-active .tools-section {
+  background: rgba(10, 10, 10, 0.55);
+
+  border-radius: 18px;
+}
+
+html.light-mode body.video-active header,
+html.light-mode body.video-active .tools-section {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+/* =========================================
+   VIDEO ATTENTION NOTIFICATION
+========================================= */
+
+#video-notification {
+  position: fixed;
+
+  top: var(--notification-top, 90px);
+  left: 50%;
+
+  transform: translate(-50%, -10px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: max-content;
+  max-width: 90vw;
+
+  box-sizing: border-box;
+
+  padding: 12px 22px;
+
+  border-radius: 50px;
+
+  background: rgba(15, 15, 15, 0.94);
+
+  border: 1px solid rgba(123, 238, 244, 0.45);
+
+  color: #ffffff;
+
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+
+  box-shadow: 0 0 15px rgba(119, 238, 244, 0.12);
+
+  opacity: 0;
+  visibility: hidden;
+
+  pointer-events: none;
+
+  z-index: 1000;
+
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s ease,
+    visibility 0.6s ease;
+}
+
+#video-notification.show {
+  opacity: 1;
+  visibility: visible;
+
+  transform: translate(-50%, 0);
+}
+
+.notification-dot {
+  width: 8px;
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #7beef4;
+
+  box-shadow: 0 0 12px #7beef4;
+
+  animation: notificationPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes notificationPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* LIGHT MODE NOTIFICATION */
+
+html.light-mode #video-notification {
+  background: rgba(255, 255, 255, 0.97);
+
+  color: #111111;
+
+  border-color: rgba(0, 0, 0, 0.25);
+
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+}
+
+html.light-mode .notification-dot {
+  background: #075963;
+
+  box-shadow: 0 0 10px #075963;
+}
+
+/* =========================================
+   MOBILE VIDEO PLAYBACK FALLBACK
+========================================= */
+
+#play-background {
+  position: fixed;
+
+  top: var(--notification-top, 90px);
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  padding: 14px 24px;
+
+  max-width: 90vw;
+
+  border: 1px solid #7beef4;
+  border-radius: 50px;
+
+  background: #111111;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+  z-index: 1001;
+}
+
+#play-background[hidden] {
+  display: none;
+}
+
+/* =========================================
+   RESPONSIVE THEME BUTTON
+========================================= */
+
+@media (max-width: 1100px) {
+  .header-actions {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 10px;
+  }
+
+  #theme-toggle {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-actions {
+    gap: 8px;
+  }
+
+  #theme-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  #theme-toggle svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  #video-notification {
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    column-gap: 4px;
+  }
+
+  .header-actions {
+    gap: 6px;
+  }
+
+  .brand {
+    gap: 5px;
+  }
+
+  .brand .logo {
+    width: 9vw;
+  }
+
+  .brand h1 {
+    font-size: 4.3vw;
+  }
+
+  .header-actions .contact-btn {
+    padding: 11px 2.6vw;
+    font-size: 3.2vw;
+  }
+
+  #theme-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  #video-notification {
+    font-size: 12px;
+    padding: 10px 14px;
+  }
+}
+
+/* =========================================
+   SMALL VIDEO PLAY BUTTON
+========================================= */
+
+#play-background {
+  padding: 7px 14px;
+  min-height: 34px;
+
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+
+  border-radius: 50px;
+
+  cursor: pointer;
+
+  transition:
+    opacity 2s ease-in-out,
+    box-shadow 0.3s ease;
+}
+
+/* BUTTON HOVER */
+
+#play-background:hover {
+  box-shadow:
+    0 0 10px rgba(123, 238, 244, 0.3),
+    0 0 20px rgba(123, 238, 244, 0.15);
+}
+
+/* LIGHT MODE BUTTON */
+
+html.light-mode #play-background {
+  background: linear-gradient(135deg, #343434, #101010);
+
+  color: #ffffff;
+
+  border: 1px solid #222222;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* FADE BUTTON WITH HERO */
+
+body.hero-fading #play-background {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* MOBILE DEVICES */
+
+@media (max-width: 768px) {
+  #play-background {
+    padding: 7px 12px;
+    font-size: 11px;
+    min-height: 34px;
+  }
+}
+/* =========================================
+   FINAL PORTFOLIO VIDEO AND THEME FIX
+========================================= */
+
+/* =========================================
+   WEBSITE BACKGROUND
+========================================= */
+
+body {
+  isolation: isolate;
+}
+
+/* =========================================
+   FULL SCREEN VIDEO
+========================================= */
+
+#portfolio-background {
+  position: fixed !important;
+
+  inset: 0 !important;
+
+  width: 100% !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+
+  object-fit: cover !important;
+  object-position: center !important;
+
+  display: block;
+
+  z-index: -1 !important;
+
+  opacity: 0 !important;
+
+  visibility: visible !important;
+
+  pointer-events: none;
+
+  filter: none !important;
+
+  transition: opacity 1.2s ease-in-out !important;
+}
+
+/* DISPLAY VIDEO */
+
+body.video-active #portfolio-background {
+  opacity: 1 !important;
+}
+
+/* =========================================
+   HERO FADE ANIMATION
+========================================= */
+
+body .hero {
+  transition: opacity 1.2s ease-in-out !important;
+}
+
+/* FADE CUBE, PICTURE AND RIGHT-SIDE TEXT */
+
+body.hero-fading .hero {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* KEEP HERO HIDDEN DURING VIDEO */
+
+body.video-active .hero {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* =========================================
+   SMALL PLAY VIDEO BUTTON
+========================================= */
+
+#play-background {
+  position: fixed;
+
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: max-content;
+  max-width: 90vw;
+
+  padding: 7px 16px;
+
+  min-height: 32px;
+
+  border-radius: 50px;
+
+  border: 1px solid rgba(123, 238, 244, 0.6);
+
+  background: rgba(15, 15, 15, 0.92);
+
+  color: #ffffff;
+
+  font-size: 12px;
+  font-weight: 600;
+  font-family: Arial, Helvetica, sans-serif;
+
+  letter-spacing: 0.3px;
+
+  cursor: pointer;
+
+  z-index: 1001;
+
+  opacity: 1;
+
+  box-shadow: 0 0 8px rgba(123, 238, 244, 0.12);
+
+  transition:
+    opacity 1.2s ease-in-out,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* HIDE BUTTON BEFORE 7 SECONDS */
+
+#play-background[hidden] {
+  display: none !important;
+}
+
+/* BUTTON HOVER */
+
+#play-background:hover {
+  background: #151515;
+
+  box-shadow:
+    0 0 12px rgba(123, 238, 244, 0.35),
+    0 0 25px rgba(123, 238, 244, 0.15);
+}
+
+/* FADE BUTTON ALONGSIDE HERO */
+
+body.hero-fading #play-background,
+body.video-active #play-background {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* =========================================
+   LIGHT MODE BLACK GLOWING CUBE
+========================================= */
+
+/* DARK AURA BEHIND CUBE */
+
+html.light-mode .hero .cube-container::before {
+  content: "" !important;
+
+  display: block !important;
+
+  position: absolute;
+
+  width: 350px;
+  max-width: 100%;
+
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(15, 15, 15, 0.32) 25%,
+    rgba(25, 25, 25, 0.18) 50%,
+    transparent 75%
+  ) !important;
+
+  filter: blur(25px) !important;
+
+  pointer-events: none;
+}
+
+/* BLACK GRADIENT GLASS FACES */
+
+html.light-mode .hero .cube-face {
+  border: 3px solid #090909 !important;
+
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.45) 0%,
+    rgba(30, 30, 30, 0.22) 30%,
+    rgba(60, 60, 60, 0.08) 55%,
+    rgba(0, 0, 0, 0.38) 100%
+  ) !important;
+
+  box-shadow:
+    0 0 3px #000000,
+    0 0 8px rgba(0, 0, 0, 0.95),
+    0 0 16px rgba(0, 0, 0, 0.75),
+    0 0 30px rgba(0, 0, 0, 0.45),
+    0 0 55px rgba(0, 0, 0, 0.25),
+    inset 0 0 12px rgba(0, 0, 0, 0.45),
+    inset 0 0 35px rgba(0, 0, 0, 0.15) !important;
+
+  backface-visibility: visible !important;
+
+  -webkit-backface-visibility: visible !important;
+}
+
+/* REMOVE WHITE REFLECTIONS IN LIGHT MODE */
+
+html.light-mode .hero .cube-face::after {
+  background: linear-gradient(
+    135deg,
+    transparent,
+    rgba(0, 0, 0, 0.15),
+    transparent
+  ) !important;
+
+  box-shadow: none !important;
+}
+
+/* PRESERVE ORIGINAL ICON COLORS */
+
+html.light-mode .hero .cube-face img {
+  opacity: 1 !important;
+
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.4)) !important;
+}
+
+/* PRESERVE 3D ROTATION */
+
+html.light-mode .hero .cube {
+  transform-style: preserve-3d !important;
+
+  animation-play-state: running !important;
+}
+
+/* =========================================
+   VIDEO NAVIGATION VISIBILITY
+========================================= */
+
+body.video-active header {
+  background: rgba(10, 10, 10, 0.45);
+
+  border-radius: 18px;
+}
+
+body.video-active .tools-section {
+  background: rgba(10, 10, 10, 0.45);
+
+  border-radius: 18px;
+}
+
+/* LIGHT MODE DURING VIDEO */
+
+html.light-mode body.video-active header,
+html.light-mode body.video-active .tools-section {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  #play-background {
+    font-size: 11px;
+    padding: 7px 14px;
+    min-height: 32px;
+  }
+
+  #portfolio-background {
+    object-fit: cover !important;
+    object-position: center !important;
+  }
+
+  html.light-mode .hero .cube-container::before {
+    width: 240px;
+    filter: blur(20px) !important;
+  }
+}

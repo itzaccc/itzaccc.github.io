@@ -6,7 +6,8 @@
     <title>Portfolio</title>
     <meta property="og:title" content="Portfolio" />
     <meta name="twitter:title" content="Portfolio" />
-    <link rel="stylesheet" href="style.css?v=3" />
+    <link rel="stylesheet" href="style.css?v=8" />
+    <script src="script.js?v=8" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
@@ -24,6 +25,17 @@
   </head>
 
   <body>
+    <!-- CINEMATIC BACKGROUND VIDEO -->
+
+    <video
+      id="portfolio-background"
+      src="./assets/videos/myvideo.mp4"
+      preload="auto"
+      muted
+      playsinline
+      loop
+      aria-hidden="true"
+    ></video>
     <header>
       <div class="brand">
         <img src="assets/branding/Deca.png" alt="DECA AI Logo" class="logo" />
@@ -52,9 +64,77 @@
         </a>
       </nav>
 
-      <a href="#contact" class="contact-btn"> Get in touch → </a>
-    </header>
+      <!-- CONTACT AND THEME BUTTON -->
 
+      <div class="header-actions">
+        <a href="#contact" class="contact-btn"> Get in touch → </a>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Change theme"
+        >
+          <!-- SUN ICON -->
+
+          <svg
+            class="sun-icon"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+
+            <path
+              d="M12 2v2
+           M12 20v2
+           M2 12h2
+           M20 12h2
+           M5 5l1.5 1.5
+           M17.5 17.5L19 19
+           M5 19l1.5-1.5
+           M17.5 6.5L19 5"
+            />
+          </svg>
+
+          <!-- MOON ICON -->
+
+          <svg
+            class="moon-icon"
+            width="23"
+            height="23"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z" />
+          </svg>
+        </button>
+      </div>
+    </header>
+    <!-- VIDEO ATTENTION NOTIFICATION -->
+
+    <div id="video-notification" role="status" aria-live="polite">
+      <span class="notification-dot"></span>
+
+      <span id="notification-message"></span>
+    </div>
+
+    <!-- VIDEO PLAYBACK FALLBACK -->
+
+    <button id="play-background" type="button" hidden>
+      Play background video ▶
+    </button>
     <main>
       <!-- HERO SECTION -->
       <section class="hero" id="home">
