@@ -2957,3 +2957,28 @@ html.light-mode body.video-active main .tools-section {
     padding: 8px;
   }
 }
+
+/* =========================================
+   HIDE TOOLS DURING VIDEO PLAYBACK
+   BOTH LIGHT AND DARK THEMES
+========================================= */
+
+body main .tools-section {
+  opacity: 1;
+  visibility: visible;
+
+  transition:
+    opacity 1.2s ease-in-out,
+    visibility 0s;
+}
+
+body.hero-fading main .tools-section,
+body.video-active main .tools-section {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none;
+
+  transition:
+    opacity 1.2s ease-in-out,
+    visibility 0s 1.2s;
+}
