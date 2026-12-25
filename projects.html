@@ -7,7 +7,7 @@
 
     <title>Projects</title>
 
-    <link rel="stylesheet" href="projects.css?v=14" />
+    <link rel="stylesheet" href="projects.css?v=15" />
   </head>
 
   <body>
@@ -81,17 +81,66 @@
       </header>
 
       <!-- LEFT SIDEBAR -->
+
+      <!-- LEFT SIDEBAR NAVIGATION -->
+
       <aside class="sidebar">
         <nav class="sidebar-menu" aria-label="Sidebar navigation">
-          <a href="index.html">Home</a>
-          <button type="button" disabled>About</button>
-          <button type="button" disabled>Menu</button>
-          <button type="button" disabled>Gallery</button>
-          <button type="button" disabled>Team</button>
-          <button type="button" disabled>Contact</button>
-          <button type="button" disabled>Our Company</button>
-          <button type="button" disabled>Stories</button>
-          <button type="button" disabled>Careers</button>
+          <!-- GROUP 1 -->
+
+          <div class="sidebar-group">
+            <a href="index.html" class="nav-home">Home</a>
+
+            <button class="nav-about" type="button" disabled>About</button>
+
+            <button class="desktop-only" type="button" disabled>Gallery</button>
+          </div>
+
+          <!-- GROUP 2 -->
+
+          <div class="sidebar-group">
+            <button class="nav-team" type="button" disabled>Team</button>
+
+            <button class="desktop-only" type="button" disabled>
+              Our Company
+            </button>
+
+            <button class="desktop-only" type="button" disabled>Stories</button>
+          </div>
+
+          <!-- GROUP 3 -->
+
+          <div class="sidebar-group">
+            <button class="nav-contact" type="button" disabled>Contact</button>
+
+            <button class="nav-careers" type="button" disabled>Careers</button>
+
+            <button
+              class="maps-btn desktop-only"
+              type="button"
+              aria-label="Maps"
+              title="Maps"
+              disabled
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- MOBILE MORE MENU -->
+
+          <details class="mobile-more">
+            <summary aria-label="More navigation options">•••</summary>
+
+            <div class="more-menu">
+              <button type="button" disabled>Gallery</button>
+              <button type="button" disabled>Our Company</button>
+              <button type="button" disabled>Stories</button>
+              <button type="button" disabled>Maps</button>
+            </div>
+          </details>
         </nav>
       </aside>
 

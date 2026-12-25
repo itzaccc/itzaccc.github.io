@@ -219,10 +219,10 @@ a:focus-visible {
   grid-area: sidebar;
 
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: flex-start;
 
-  padding: clamp(120px, 20vh, 240px) clamp(18px, 2.2vw, 48px) 24px;
+  padding: 24px clamp(18px, 2.2vw, 48px) clamp(40px, 8vh, 96px);
 
   background: var(--dark-gradient);
   color: #ffffff;
