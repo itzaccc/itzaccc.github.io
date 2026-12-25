@@ -1,24 +1,27 @@
-/* Base styles and navigation */
 body {
-  background: radial-gradient(
-    ellipse at 75% 35%,
-    #343434 0%,
-    #242424 40%,
-    #171717 75%,
-    #101010 100%
-  );
-  color: #ffffff;
-  font-family: Arial, Helvetica, sans-serif;
-  box-sizing: border-box;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  margin: 0;
   padding: 10px 4%;
-  background-color: #101010;
+
+  box-sizing: border-box;
+  overflow-x: clip;
+  isolation: isolate;
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: #ffffff;
+
+  background-color: var(--page-edge);
+
   background-image:
     linear-gradient(
       to bottom,
-      #101010 0%,
+      var(--page-edge) 0%,
       transparent 12%,
       transparent 88%,
-      #101010 100%
+      var(--page-edge) 100%
     ),
     radial-gradient(
       ellipse at 75% 35%,
@@ -27,17 +30,13 @@ body {
       #171717 75%,
       #101010 100%
     );
+
   background-repeat: no-repeat;
   background-size: 100% 100%;
-  overscroll-behavior: auto;
+
   transition:
     background-color 0.6s ease,
     color 0.6s ease;
-  width: 100%;
-  min-height: 100dvh;
-  margin: 0;
-  overflow-x: clip;
-  isolation: isolate;
 }
 header {
   display: grid;
@@ -879,19 +878,20 @@ html.light-mode #theme-toggle .moon-icon {
 
 /* Light theme */
 html.light-mode {
-  background-color: #e8eef3;
+  --page-edge: #e8eef3;
   color-scheme: light;
 }
+
 html.light-mode body {
   color: #111111;
-  background-color: #e8eef3;
+
   background-image:
     linear-gradient(
       to bottom,
-      #e8eef3 0%,
+      var(--page-edge) 0%,
       transparent 12%,
       transparent 88%,
-      #e8eef3 100%
+      var(--page-edge) 100%
     ),
     radial-gradient(
       ellipse at 75% 35%,
@@ -900,8 +900,6 @@ html.light-mode body {
       #e3edf5 70%,
       #d5e2ed 100%
     );
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
 }
 html.light-mode .brand h1,
 html.light-mode header nav a,
@@ -1361,13 +1359,21 @@ html.light-mode .hero .cube-face img {
   box-sizing: border-box;
 }
 html {
-  min-height: 100%;
-  background-color: #101010;
-  overscroll-behavior: auto;
+  --page-edge: #101010;
+
   width: 100%;
+  min-height: 100%;
+
+  background-color: var(--page-edge);
+  color-scheme: dark;
+
+  overscroll-behavior-y: none;
   scroll-behavior: smooth;
+
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+
+  transition: background-color 0.6s ease;
 }
 header,
 main,
@@ -1894,20 +1900,31 @@ body.video-active #play-background {
   transition: none !important;
 }
 #portfolio-background {
-  display: block;
-  filter: none !important;
   position: fixed !important;
   inset: 0 !important;
+
+  display: block;
+
   width: 100% !important;
-  height: 100dvh !important;
+  height: 100% !important;
+  min-height: 100dvh;
+
+  max-width: none;
+  max-height: none;
+
   object-fit: cover !important;
   object-position: center center !important;
+
+  filter: none !important;
   pointer-events: none !important;
+
   z-index: -1 !important;
   opacity: 0 !important;
   visibility: visible !important;
+
   transition: none !important;
 }
+
 body.video-active #portfolio-background {
   opacity: 1 !important;
 }
