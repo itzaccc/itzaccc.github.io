@@ -2231,6 +2231,12 @@ body.video-active main .tools-group img {
     transform: scale(1.12);
   }
 }
+
+@media (orientation: portrait) {
+  #portfolio-background {
+    transform: scale(2.85);
+  }
+}
 @keyframes portfolioDarkGlow {
   0%,
   100% {
