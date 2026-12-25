@@ -1,11 +1,39 @@
-:root {
-  --top-height: 2.5%;
-  --sidebar-width: 14.5%;
+/* =========================================
+   PROJECTS — GLOBAL SETTINGS
+========================================= */
 
-  --top-color: #ffff00;
-  --sidebar-color: #000000;
-  --page-edge: #e8eef3;
+:root {
+  --top-height: 48px;
+  --sidebar-width: clamp(160px, 14.5vw, 280px);
+
+  --dark-gradient: radial-gradient(
+    ellipse at 75% 35%,
+    #343434 0%,
+    #242424 40%,
+    #171717 75%,
+    #101010 100%
+  );
+
+  --light-gradient: radial-gradient(
+    ellipse at 75% 35%,
+    #ffffff 0%,
+    #f4f9fc 35%,
+    #e3edf5 70%,
+    #d5e2ed 100%
+  );
+
+  --orange-gradient: linear-gradient(
+    135deg,
+    #101010 0%,
+    #3d1805 33%,
+    #a63c06 66%,
+    #f97316 100%
+  );
 }
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
 
 * {
   box-sizing: border-box;
@@ -13,67 +41,327 @@
   padding: 0;
 }
 
-html {
-  background-color: var(--page-edge);
-  color-scheme: light;
-}
-
 body {
-  background-color: var(--page-edge);
-
-  background-image:
-    linear-gradient(
-      to bottom,
-      var(--page-edge) 0%,
-      transparent 12%,
-      transparent 88%,
-      var(--page-edge) 100%
-    ),
-    radial-gradient(
-      ellipse at 75% 35%,
-      #ffffff 0%,
-      #f4f9fc 35%,
-      #e3edf5 70%,
-      #d5e2ed 100%
-    );
-
-  background-repeat: no-repeat;
-  background-size: 100% 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #101010;
 }
 
-/* Page layout */
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+  opacity: 1;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #0891b2;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   MAIN PAGE LAYOUT
+========================================= */
 
 .projects-layout {
   display: grid;
+
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-  grid-template-rows: var(--top-height) minmax(0, 1fr);
+
+  grid-template-rows: auto minmax(0, 1fr);
 
   grid-template-areas:
     "top top"
     "sidebar workspace";
 
   width: 100%;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* Top navigation */
+/* =========================================
+   TOP NAVIGATION
+========================================= */
 
 .top-bar {
   grid-area: top;
-  background-color: var(--top-color);
+
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+  gap: 12px;
+
+  min-height: var(--top-height);
+  padding: 6px 16px;
+
+  background: var(--light-gradient);
+  color: #242424;
 }
 
-/* Left sidebar */
+/* =========================================
+   WINDOW CONTROLS
+========================================= */
+
+.window-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.window-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 16px;
+  height: 16px;
+
+  border: none;
+  border-radius: 50%;
+
+  color: #252525;
+  font-size: 12px;
+  font-weight: 600;
+
+  transition: filter 0.2s ease;
+}
+
+.close-btn {
+  background: #ff5f57;
+}
+
+.minimize-btn {
+  background: #febc2e;
+}
+
+.maximize-btn {
+  background: #28c840;
+}
+
+.window-btn:not(:disabled):hover {
+  filter: brightness(0.85);
+}
+
+/* =========================================
+   CENTER MENU
+========================================= */
+
+.top-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: clamp(8px, 1.5vw, 28px);
+}
+
+.top-menu button,
+.top-actions button {
+  background: transparent;
+  border: none;
+  color: inherit;
+}
+
+.top-menu button {
+  font-size: clamp(12px, 0.9vw, 16px);
+  white-space: nowrap;
+  padding: 8px 4px;
+}
+
+/* =========================================
+   RIGHT SIDE ICONS
+========================================= */
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.top-actions button {
+  display: grid;
+  place-items: center;
+
+  width: 36px;
+  height: 36px;
+}
+
+.top-actions svg {
+  width: 19px;
+  height: 19px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* =========================================
+   LEFT SIDEBAR
+========================================= */
 
 .sidebar {
   grid-area: sidebar;
-  background-color: var(--sidebar-color);
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+
+  padding: clamp(60px, 24vh, 240px) 12px 24px;
+
+  background: var(--dark-gradient);
+  color: #ffffff;
 }
 
-/* Main workspace */
+.sidebar-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 6px;
+  width: 100%;
+}
+
+.sidebar-menu a,
+.sidebar-menu button {
+  display: block;
+
+  width: 100%;
+  padding: 8px 4px;
+
+  background: transparent;
+  border: none;
+  color: inherit;
+
+  font-size: clamp(13px, 1vw, 18px);
+  text-align: center;
+
+  border-radius: 6px;
+}
+
+.sidebar-menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #83edf5;
+}
+
+/* =========================================
+   MAIN WORKSPACE
+========================================= */
 
 .workspace {
   grid-area: workspace;
-  background: transparent;
+
+  min-width: 0;
+  min-height: 0;
+
+  background: var(--orange-gradient);
+}
+
+/* =========================================
+   TABLET RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 1023px) {
+  :root {
+    --sidebar-width: 160px;
+  }
+
+  .top-bar {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .top-menu {
+    gap: 8px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 767px) {
+  .projects-layout {
+    grid-template-columns: minmax(0, 1fr);
+
+    grid-template-rows: auto auto minmax(0, 1fr);
+
+    grid-template-areas:
+      "top"
+      "sidebar"
+      "workspace";
+  }
+
+  .top-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .window-controls {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .top-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .top-menu {
+    grid-column: 1 / -1;
+    grid-row: 2;
+
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .window-btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .sidebar {
+    padding: 12px;
+  }
+
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .sidebar-menu a,
+  .sidebar-menu button {
+    width: auto;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .workspace {
+    min-height: 60vh;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .window-btn {
+    transition: none;
+  }
 }
