@@ -1,0 +1,79 @@
+:root {
+  --top-height: 2.5%;
+  --sidebar-width: 14.5%;
+
+  --top-color: #ffff00;
+  --sidebar-color: #000000;
+  --page-edge: #e8eef3;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--page-edge);
+  color-scheme: light;
+}
+
+body {
+  background-color: var(--page-edge);
+
+  background-image:
+    linear-gradient(
+      to bottom,
+      var(--page-edge) 0%,
+      transparent 12%,
+      transparent 88%,
+      var(--page-edge) 100%
+    ),
+    radial-gradient(
+      ellipse at 75% 35%,
+      #ffffff 0%,
+      #f4f9fc 35%,
+      #e3edf5 70%,
+      #d5e2ed 100%
+    );
+
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Page layout */
+
+.projects-layout {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  grid-template-rows: var(--top-height) minmax(0, 1fr);
+
+  grid-template-areas:
+    "top top"
+    "sidebar workspace";
+
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* Top navigation */
+
+.top-bar {
+  grid-area: top;
+  background-color: var(--top-color);
+}
+
+/* Left sidebar */
+
+.sidebar {
+  grid-area: sidebar;
+  background-color: var(--sidebar-color);
+}
+
+/* Main workspace */
+
+.workspace {
+  grid-area: workspace;
+  background: transparent;
+}
