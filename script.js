@@ -19,6 +19,11 @@
 
   const navigation = document.querySelector("header nav");
 
+  const header = document.querySelector("header");
+
+  const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
+
+  const mobileScreen = window.matchMedia("(max-width: 767px)");
   /* SETTINGS */
 
   const BUTTON_DELAY = 7000;
@@ -56,6 +61,72 @@
   });
 
   /* =========================================
+     MOBILE HAMBURGER NAVIGATION
+  ========================================= */
+
+  function setMobileMenu(isOpen) {
+    if (!mobileMenuToggle || !navigation) return;
+
+    const shouldOpen = isOpen && mobileScreen.matches;
+
+    navigation.classList.toggle("is-open", shouldOpen);
+
+    mobileMenuToggle.setAttribute("aria-expanded", String(shouldOpen));
+
+    mobileMenuToggle.setAttribute(
+      "aria-label",
+      shouldOpen ? "Close navigation menu" : "Open navigation menu",
+    );
+  }
+
+  /* OPEN AND CLOSE HAMBURGER */
+
+  mobileMenuToggle?.addEventListener("click", () => {
+    const isOpen = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+
+    setMobileMenu(!isOpen);
+  });
+
+  /* CLOSE AFTER SELECTING A NAVIGATION LINK */
+
+  navigation?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      setMobileMenu(false);
+    });
+  });
+
+  /* CLOSE WHEN CLICKING OUTSIDE */
+
+  document.addEventListener("click", (event) => {
+    if (!mobileMenuToggle || !navigation) return;
+
+    if (
+      !mobileMenuToggle.contains(event.target) &&
+      !navigation.contains(event.target)
+    ) {
+      setMobileMenu(false);
+    }
+  });
+
+  /* CLOSE WHEN PRESSING ESCAPE */
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      mobileMenuToggle?.getAttribute("aria-expanded") === "true"
+    ) {
+      setMobileMenu(false);
+      mobileMenuToggle.focus();
+    }
+  });
+
+  /* RESET WHEN SCREEN SIZE CHANGES */
+
+  mobileScreen.addEventListener("change", () => {
+    setMobileMenu(false);
+  });
+
+  /* =========================================
      VERIFY REQUIRED ELEMENTS
   ========================================= */
 
@@ -81,9 +152,11 @@
   ========================================= */
 
   function positionPlayButton() {
-    if (!navigation) return;
+    const anchor = mobileScreen.matches ? header : navigation;
 
-    const rect = navigation.getBoundingClientRect();
+    if (!anchor || !playButton) return;
+
+    const rect = anchor.getBoundingClientRect();
 
     playButton.style.top = window.scrollY + rect.bottom + 10 + "px";
   }
@@ -92,12 +165,17 @@
 
   window.addEventListener("orientationchange", positionPlayButton);
 
-  if ("ResizeObserver" in window && navigation) {
+  if ("ResizeObserver" in window) {
     const observer = new ResizeObserver(positionPlayButton);
 
-    observer.observe(navigation);
-  }
+    if (navigation) {
+      observer.observe(navigation);
+    }
 
+    if (header) {
+      observer.observe(header);
+    }
+  }
   document.fonts?.ready.then(positionPlayButton);
 
   /* =========================================
@@ -177,9 +255,11 @@
   ========================================= */
 
   async function playBackgroundVideo() {
-    if (videoActive) return;
+  if (videoActive) return;
 
-    videoActive = true;
+  setMobileMenu(false);
+
+  videoActive = true;
 
     savedScroll = window.scrollY;
 

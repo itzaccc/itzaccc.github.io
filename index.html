@@ -11,10 +11,10 @@
     <meta name="twitter:title" content="Portfolio" />
 
     <!-- WEBSITE STYLES -->
-    <link rel="stylesheet" href="style.css?v=28" />
+    <link rel="stylesheet" href="style.css?v=29" />
 
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=20" defer></script>
+    <script src="script.js?v=21" defer></script>
 
     <!-- GOOGLE FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -43,7 +43,7 @@
         <h1>Christopher</h1>
       </div>
 
-      <nav>
+      <nav id="main-navigation" aria-label="Main navigation">
         <a href="#home">
           <img src="assets/icons/home.png" alt="" class="nav-icon" />
           Home
@@ -121,6 +121,21 @@
             <path d="M21 13A9 9 0 0 1 11 3a8 8 0 0 0 10 10Z" />
           </svg>
         </button>
+
+        <!-- MOBILE HAMBURGER MENU -->
+
+        <button
+          id="mobile-menu-toggle"
+          class="mobile-menu-toggle"
+          type="button"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="main-navigation"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
     </header>
     <!-- VIDEO ATTENTION NOTIFICATION -->
@@ -195,7 +210,12 @@
             it.
           </p>
 
+          <!-- PORTFOLIO ACTION BUTTONS -->
+
           <a href="#work" class="view-work-btn"> View my work ↗ </a>
+
+          <a href="#contact" class="mobile-contact-btn"> Get in touch → </a>
+          <a href="#contact" class="mobile-contact-btn"> Get in touch → </a>
         </div>
       </section>
 
