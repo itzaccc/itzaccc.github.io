@@ -16,10 +16,10 @@
 
   --light-gradient: radial-gradient(
     ellipse at 75% 35%,
-    #ffffff 0%,
-    #f4f9fc 35%,
-    #e3edf5 70%,
-    #d5e2ed 100%
+    #e8edf2 0%,
+    #dce4eb 35%,
+    #cbd5df 70%,
+    #b8c5d1 100%
   );
 
   --orange-gradient: linear-gradient(
@@ -219,49 +219,91 @@ a:focus-visible {
   grid-area: sidebar;
 
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  align-items: center;
+  justify-content: flex-start;
 
-  padding: clamp(60px, 24vh, 240px) 12px 24px;
+  padding: clamp(120px, 20vh, 240px) clamp(18px, 2.2vw, 48px) 24px;
 
   background: var(--dark-gradient);
   color: #ffffff;
 }
 
+/* SIDEBAR NAVIGATION */
+
 .sidebar-menu {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 
-  gap: 6px;
+  gap: clamp(40px, 6vh, 72px);
+
   width: 100%;
 }
 
-.sidebar-menu a,
-.sidebar-menu button {
-  display: block;
+/* NAVIGATION GROUPS */
+
+.sidebar-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 4px;
 
   width: 100%;
-  padding: 8px 4px;
+}
+
+/* NAVIGATION TEXT */
+
+.sidebar-menu a,
+.sidebar-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  width: 100%;
+  padding: 6px 0;
 
   background: transparent;
   border: none;
   color: inherit;
 
-  font-size: clamp(13px, 1vw, 18px);
-  text-align: center;
+  font-size: clamp(14px, 1.05vw, 20px);
+  font-weight: 400;
+  line-height: 1.4;
 
-  border-radius: 6px;
+  text-align: left;
 }
 
-.sidebar-menu a:hover {
-  background: rgba(255, 255, 255, 0.08);
+/* HOVER EFFECT */
+
+.sidebar-menu a:hover,
+.sidebar-menu button:not(:disabled):hover {
   color: #83edf5;
 }
 
-/* =========================================
-   MAIN WORKSPACE
-========================================= */
+/* MAPS ICON */
+
+.sidebar-menu .maps-btn {
+  width: fit-content;
+  min-height: 32px;
+}
+
+.maps-btn svg {
+  width: 22px;
+  height: 22px;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* HIDE MOBILE MORE MENU ON DESKTOP */
+
+.mobile-more {
+  display: none;
+}
 
 .workspace {
   grid-area: workspace;
@@ -296,16 +338,21 @@ a:focus-visible {
 ========================================= */
 
 @media (max-width: 767px) {
+  /* MAIN PAGE LAYOUT */
+
   .projects-layout {
     grid-template-columns: minmax(0, 1fr);
 
-    grid-template-rows: auto auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
 
     grid-template-areas:
       "top"
-      "sidebar"
       "workspace";
+
+    padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px));
   }
+
+  /* TOP NAVIGATION */
 
   .top-bar {
     grid-template-columns: 1fr 1fr;
@@ -334,25 +381,146 @@ a:focus-visible {
     height: 24px;
   }
 
+  /* BOTTOM MOBILE NAVIGATION */
+
   .sidebar {
-    padding: 12px;
+    position: fixed;
+
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    z-index: 100;
+
+    width: 100%;
+
+    padding: 6px 8px;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+
+    align-items: center;
+    justify-content: center;
+
+    background: var(--dark-gradient);
   }
 
   .sidebar-menu {
+    display: flex;
     flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
+    flex-wrap: nowrap;
+
+    align-items: center;
+    justify-content: space-evenly;
+
+    gap: 2px;
+
+    width: 100%;
   }
+
+  .sidebar-group {
+    display: contents;
+  }
+
+  /* MOBILE NAVIGATION TEXT */
 
   .sidebar-menu a,
   .sidebar-menu button {
     width: auto;
-    padding: 10px;
-    font-size: 13px;
+    min-height: 44px;
+
+    padding: 6px;
+
+    font-size: clamp(12px, 3.2vw, 15px);
+
+    justify-content: center;
+    text-align: center;
+
+    white-space: nowrap;
   }
 
+  /* HIDE DESKTOP-ONLY ITEMS AND CAREERS */
+
+  .sidebar-menu .desktop-only,
+  .sidebar-menu .nav-careers {
+    display: none;
+  }
+
+  /* MOBILE NAVIGATION ORDER */
+
+  .nav-home {
+    order: 1;
+  }
+
+  .nav-about {
+    order: 2;
+  }
+
+  .nav-team {
+    order: 3;
+  }
+
+  .nav-contact {
+    order: 4;
+  }
+
+  /* MOBILE MORE MENU */
+
+  .mobile-more {
+    display: block;
+    position: relative;
+
+    order: 5;
+  }
+
+  .mobile-more summary {
+    display: grid;
+    place-items: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-more summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* MORE MENU DROPDOWN */
+
+  .more-menu {
+    position: absolute;
+
+    bottom: calc(100% + 10px);
+    right: 0;
+
+    z-index: 110;
+
+    display: flex;
+    flex-direction: column;
+
+    min-width: 160px;
+    padding: 8px;
+
+    background: #242424;
+
+    border: 1px solid #414141;
+    border-radius: 8px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  .more-menu button {
+    width: 100%;
+
+    justify-content: flex-start;
+    text-align: left;
+  }
+
+  /* MAIN WORKSPACE */
+
   .workspace {
-    min-height: 60vh;
+    min-height: 0;
   }
 }
 
